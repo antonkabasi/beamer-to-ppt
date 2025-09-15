@@ -1,0 +1,38 @@
+
+---
+
+### `.gitignore`
+
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.mypy_cache/
+.pytype/
+.venv/
+venv/
+env/
+
+# IDE / OS
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+*.code-workspace
+
+# Build artifacts
+tmp_beamer_imgs/
+out/*
+!out/.gitkeep
+
+# Logs
+*.log
+
+# Misc
+*.tmp
+*.bak
+*.cache

@@ -1,0 +1,111 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{siunitx}
+\usepackage{tikz} % simple, no extra libraries
+\usetikzlibrary{calc} 
+\usetikzlibrary{arrows.meta}
+
+\title{An Intro to Newton's Laws}
+\author{Anton Kabaši}
+\institute{Demo Beamer Deck}
+\date{\today}
+
+\begin{document}
+\frame{\titlepage}
+
+% ---------------- Slide 1 ----------------
+\begin{frame}{Newton's First Law (Inertia)}
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+\textbf{Statement:} A body remains at rest or moves with constant velocity unless acted on by a net external force.
+\[
+  \sum \vec{F} = \vec{0} \;\Rightarrow\; \vec{v} = \text{const.}
+\]
+\textbf{Implications}
+\begin{itemize}
+  \item Inertial frames are required for simple form.
+  \item No net force $\Rightarrow$ no acceleration (motion can still exist).
+\end{itemize}
+\end{column}
+\begin{column}{0.45\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9,>=Latex]
+  \draw[fill=blue!25] (-0.8,-0.3) rectangle (0.8,0.3);
+  % velocity vector anchored at top center of the block
+  \draw[->,thick] (0,0.3) -- +(1.6,0) node[above]{$\vec{v}$};
+  \draw[dashed] (-1.8,-0.8) -- (1.8,-0.8);
+  \node at (0,-1.05){No-friction surface};
+  \node at (0,1){No net force $\Rightarrow$ constant $\vec{v}$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------- Slide 2 ----------------
+\begin{frame}{Newton's Second Law (Dynamics)}
+\textbf{Momentum form:}\quad $\displaystyle \vec{F}_{\text{net}} = \frac{d\vec{p}}{dt}$ \quad with $\vec{p}=m\vec{v}$
+\[
+  m=\text{const} \Rightarrow \vec{F}_{\text{net}} = m\vec{a}.
+\]
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+\textbf{Units (SI):}
+\[
+[\vec{F}] = \si{\newton}=\si{\kilo\gram\metre\per\square\second},\quad
+[\vec{a}] = \si{\metre\per\square\second}.
+\]
+\textbf{1D example:} $F=\SI{6}{N}$ on $m=\SI{3}{kg} \Rightarrow a=\SI{2}{m/s^2}$
+\end{column}
+\begin{column}{0.45\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  \draw[fill=blue!20,rounded corners] (0,0) rectangle (2,1);
+  % center of block at (1,0.5); draw forces from there
+  \draw[->,thick] (1,0.5) -- +(1.6,0) node[above]{$\vec{F}$};
+  \draw[->,thick] (1,0.5) -- +(0,-1.0) node[right]{$m\vec{g}$};
+  \draw[->,thick] (1,0.5) -- +(0,0.9) node[right]{$\vec{N}$};
+  \node at (1,0.5){$m$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.5cm}
+\textbf{Question:} What's the net force on the object in the vertical direction if the object is on the ground?
+\end{frame}
+
+% ---------------- Slide 3 ----------------
+\begin{frame}{Newton's Third Law (Action--Reaction)}
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+For every action, there is an equal and opposite reaction:
+\[
+\vec{F}_{A\to B} = -\,\vec{F}_{B\to A}.
+\]
+Forces occur in \emph{pairs} acting on \emph{different} bodies.
+\begin{itemize}
+  \item Gravity: Earth pulls you $\downarrow$, you pull Earth $\uparrow$.
+  \item Contact: hand pushes wall; wall pushes back on hand.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\linewidth}
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % centers and radii
+  \def\rA{0.35}
+  \def\rB{0.55}
+  \coordinate (A) at (-0.8,0);
+  \coordinate (B) at ( 2.2,0);
+  \draw[fill=blue!25]  (A) circle (\rA) node {$m_1$};
+  \draw[fill=green!25] (B) circle (\rB) node {$m_2$};
+  % arrows exactly between circle edges along the line AB
+  \draw[->,thick,red]  ($(A)+(\rA,0)$) -- ($(B)-(\rB,0)$) node[midway,above]{$\vec{F}_{1\to 2}$};
+  \draw[->,thick,red]  ($(B)-(\rB,0)$) -- ($(A)+(\rA,0)$) node[midway,below]{$\vec{F}_{2\to 1}$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
+

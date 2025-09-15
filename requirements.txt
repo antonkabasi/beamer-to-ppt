@@ -1,0 +1,5 @@
+python-pptx
+pdfminer.six
+pdf2image
+pillow
+numpy
